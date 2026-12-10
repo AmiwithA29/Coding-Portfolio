@@ -1,40 +1,42 @@
-# Coding-Portfolio
-My Codolio Competitive Programming &amp; DSA Portfolio.
+<div align="center">
+
 # 🚀 Sneha Kumari — Coding & DSA Portfolio
 
-Welcome to my coding profile! I track my Data Structures & Algorithms, Competitive Programming, and Development progress in one place on **Codolio**.
+*Tracking Data Structures & Algorithms, Competitive Programming, and daily problem-solving consistency in one place.*
 
 [![Codolio Profile](https://img.shields.io/badge/Codolio-View%20Sneha's%20Portfolio-FF6B00?style=for-the-badge&logo=code&logoColor=white)](https://codolio.com/profile/bBOlLnvI)
+[![GitHub](https://img.shields.io/badge/GitHub-AmiwithA29-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AmiwithA29)
+
+</div>
 
 ---
 
 ### 📌 Platforms Tracked
-- **LeetCode:** Data Structures & Algorithms (Python)
+- **LeetCode:** Data Structures & Algorithms (`C++`, `Java`, `Python3`, `Swift`, `MySQL`)
+- **CodeChef:** Competitive Programming & Contests
 - **GeeksforGeeks:** Core CS & Problem Solving
 - **Codeforces:** Competitive Programming
-- **GitHub:** iOS (Swift/SwiftUI) & Full-Stack Projects
-
----
-
-### 🔗 Direct Link
-👉 **Codolio Portfolio:** [https://codolio.com/profile/bBOlLnvI](https://codolio.com/profile/bBOlLnvI)
+- **GitHub:** iOS (`Swift`/`SwiftUI`) & Full-Stack Projects
 
 ---
 
 <!-- CODOLIO-STATS:START -->
-### 📊 Live Codolio Activity & Stats
+<div align="center">
 
-> Auto-synced from Codolio. Tracks **total question counts & daily progress** across all linked platforms (no problem titles exposed).
+### 📊 Live Codolio Activity Report
 
-| Metric | Value |
-| :--- | :--- |
-| **Total Questions Solved** | `204` |
-| **Active Days Tracked** | `0` |
-| **Current Streak** | `0 day(s)` |
-| **Longest Streak** | `0 day(s)` |
-| **Last Synced (IST)** | `2026-12-10 11:37 IST` |
+![Total Solved](https://img.shields.io/badge/Total%20Solved-204-FF6B00?style=for-the-badge&logo=codolio&logoColor=white) ![Active Days](https://img.shields.io/badge/Active%20Days-0-2EA043?style=for-the-badge&logo=github&logoColor=white) ![Current Streak](https://img.shields.io/badge/Streak-0%20days-3B82F6?style=for-the-badge&logo=flame&logoColor=white)
 
-#### 🧩 Platform Breakdown
+<img src="./stats/codolio-overview.svg" alt="Codolio Circular Report & Platform Breakdown" width="100%" />
+
+<img src="./stats/daily-activity.svg" alt="14-Day Coding Activity Graph" width="100%" />
+
+</div>
+
+<details>
+<summary><b>📋 View Detailed Platform Breakdown & Daily Log</b></summary>
+
+> Last synced: `2026-12-10 11:37 IST` · Longest Streak: `0 day(s)` · Count-only tracker (no problem titles exposed)
 
 | Platform | Handle | Solved | Details |
 | :--- | :--- | :---: | :--- |
@@ -42,4 +44,6 @@ Welcome to my coding profile! I track my Data Structures & Algorithms, Competiti
 | **CodeChef** | `sn_eha_29` | **35** | Rating: 819 (1★) |
 | **GeeksforGeeks** | `snehawsi9ejs` | **4** | E: 3 · M: 1 · H: 0 |
 | **Codeforces** | `snehawsingh138` | **1** | — |
+
+</details>
 <!-- CODOLIO-STATS:END -->

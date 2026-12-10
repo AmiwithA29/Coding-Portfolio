@@ -19,6 +19,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+from generate_svgs import generate_daily_activity_svg, generate_overview_svg
+
 IST = timezone(timedelta(hours=5, minutes=30))
 DEFAULT_USER_KEY = "bBOlLnvI"
 API_URL_TEMPLATE = "https://api.codolio.com/profile?userKey={user_key}"
@@ -27,6 +29,8 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 STATS_DIR = ROOT_DIR / "stats"
 SNAPSHOT_PATH = STATS_DIR / "codolio_stats.json"
 DAILY_LOG_PATH = STATS_DIR / "daily_log.json"
+OVERVIEW_SVG_PATH = STATS_DIR / "codolio-overview.svg"
+ACTIVITY_SVG_PATH = STATS_DIR / "daily-activity.svg"
 README_PATH = ROOT_DIR / "README.md"
 
 START_MARKER = "<!-- CODOLIO-STATS:START -->"
@@ -170,7 +174,7 @@ def build_readme_section(
     snapshot: dict[str, Any],
     daily_log: dict[str, dict[str, Any]],
 ) -> str:
-    """Render the Markdown stats block for README.md."""
+    """Render the visual SVG dashboard + collapsible Markdown tables for README.md."""
     platforms: dict[str, dict[str, Any]] = snapshot["platforms"]
     total_solved = snapshot["total_solved"]
     active_days = snapshot["active_days"]
@@ -180,19 +184,24 @@ def build_readme_section(
 
     lines: list[str] = [
         START_MARKER,
-        "### 📊 Live Codolio Activity & Stats",
+        '<div align="center">',
         "",
-        "> Auto-synced from Codolio. Tracks **total question counts & daily progress** across all linked platforms (no problem titles exposed).",
+        "### 📊 Live Codolio Activity Report",
         "",
-        "| Metric | Value |",
-        "| :--- | :--- |",
-        f"| **Total Questions Solved** | `{total_solved}` |",
-        f"| **Active Days Tracked** | `{active_days}` |",
-        f"| **Current Streak** | `{current_streak} day(s)` |",
-        f"| **Longest Streak** | `{longest_streak} day(s)` |",
-        f"| **Last Synced (IST)** | `{last_synced}` |",
+        f"![Total Solved](https://img.shields.io/badge/Total%20Solved-{total_solved}-FF6B00?style=for-the-badge&logo=codolio&logoColor=white) "
+        f"![Active Days](https://img.shields.io/badge/Active%20Days-{active_days}-2EA043?style=for-the-badge&logo=github&logoColor=white) "
+        f"![Current Streak](https://img.shields.io/badge/Streak-{current_streak}%20days-3B82F6?style=for-the-badge&logo=flame&logoColor=white)",
         "",
-        "#### 🧩 Platform Breakdown",
+        '<img src="./stats/codolio-overview.svg" alt="Codolio Circular Report & Platform Breakdown" width="100%" />',
+        "",
+        '<img src="./stats/daily-activity.svg" alt="14-Day Coding Activity Graph" width="100%" />',
+        "",
+        "</div>",
+        "",
+        "<details>",
+        "<summary><b>📋 View Detailed Platform Breakdown & Daily Log</b></summary>",
+        "",
+        f"> Last synced: `{last_synced}` · Longest Streak: `{longest_streak} day(s)` · Count-only tracker (no problem titles exposed)",
         "",
         "| Platform | Handle | Solved | Details |",
         "| :--- | :--- | :---: | :--- |",
@@ -249,7 +258,7 @@ def build_readme_section(
                 f"| `{date_str}` | **+{solved_today}** | {delta_str} | `{info['total_solved']}` |"
             )
 
-    lines.append(END_MARKER)
+    lines.extend(["", "</details>", END_MARKER])
     return "\n".join(lines)
 
 
@@ -284,7 +293,26 @@ def main() -> int:
         action="store_true",
         help="Fetch and compute diff without modifying files.",
     )
+    parser.add_argument(
+        "--render-only",
+        action="store_true",
+        help="Regenerate SVGs and README from existing local snapshot without fetching.",
+    )
     args = parser.parse_args()
+
+    now_ist = datetime.now(IST)
+    today_str = now_ist.strftime("%Y-%m-%d")
+
+    if args.render_only:
+        snapshot = load_json(SNAPSHOT_PATH, None)
+        if not snapshot:
+            raise RuntimeError("No existing snapshot found for --render-only.")
+        daily_log = load_json(DAILY_LOG_PATH, {})
+        generate_overview_svg(snapshot, OVERVIEW_SVG_PATH)
+        generate_daily_activity_svg(daily_log, today_str, ACTIVITY_SVG_PATH)
+        update_readme(build_readme_section(snapshot, daily_log))
+        print("Rendered SVGs and README from existing snapshot.")
+        return 0
 
     data = fetch_codolio_profile(args.user_key)
     raw_profiles = (data.get("platformProfiles") or {}).get("platformProfiles") or []
@@ -298,8 +326,6 @@ def main() -> int:
     platforms = parse_platforms(raw_profiles, prev_platforms)
     total_solved = sum(p["total_solved"] for p in platforms.values())
 
-    now_ist = datetime.now(IST)
-    today_str = now_ist.strftime("%Y-%m-%d")
     now_label = now_ist.strftime("%Y-%m-%d %H:%M IST")
 
     is_initial = prev_snapshot is None
@@ -365,6 +391,8 @@ def main() -> int:
 
     save_json(SNAPSHOT_PATH, snapshot)
     save_json(DAILY_LOG_PATH, daily_log)
+    generate_overview_svg(snapshot, OVERVIEW_SVG_PATH)
+    generate_daily_activity_svg(daily_log, today_str, ACTIVITY_SVG_PATH)
     readme_section = build_readme_section(snapshot, daily_log)
     update_readme(readme_section)
 
