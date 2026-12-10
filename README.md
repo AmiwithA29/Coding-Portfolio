@@ -23,27 +23,31 @@
 <!-- CODOLIO-STATS:START -->
 <div align="center">
 
-### 📊 Live Codolio Activity Report
+### 📊 Live Codolio Activity & Contest Report
 
-![Total Solved](https://img.shields.io/badge/Total%20Solved-204-FF6B00?style=for-the-badge&logo=codolio&logoColor=white) ![Active Days](https://img.shields.io/badge/Active%20Days-0-2EA043?style=for-the-badge&logo=github&logoColor=white) ![Current Streak](https://img.shields.io/badge/Streak-0%20days-3B82F6?style=for-the-badge&logo=flame&logoColor=white)
+![Total Solved](https://img.shields.io/badge/Total%20Solved-204-FF6B00?style=for-the-badge&logo=codolio&logoColor=white) ![Active Days](https://img.shields.io/badge/Active%20Days-74-2EA043?style=for-the-badge&logo=github&logoColor=white) ![Current Streak](https://img.shields.io/badge/Streak-4%20days-3B82F6?style=for-the-badge&logo=flame&logoColor=white) ![Contests](https://img.shields.io/badge/Contests-4-8B5CF6?style=for-the-badge&logo=trophy&logoColor=white)
 
 <img src="./stats/codolio-overview.svg" alt="Codolio Circular Report & Platform Breakdown" width="100%" />
 
-<img src="./stats/daily-activity.svg" alt="14-Day Coding Activity Graph" width="100%" />
+<img src="./stats/codolio-activity.svg" alt="Last 7 Days Activity & Contests" width="100%" />
+
+<img src="./stats/codolio-heatmap.svg" alt="All-Time 52-Week Coding Heatmap" width="100%" />
 
 </div>
 
 <details>
-<summary><b>📋 View Detailed Platform Breakdown & Daily Log</b></summary>
+<summary><b>📋 View Detailed Platform, Contest & Daily Log</b></summary>
 
-> Last synced: `2026-12-10 11:37 IST` · Longest Streak: `0 day(s)` · Count-only tracker (no problem titles exposed)
+> Last synced: `2026-12-10 11:50 IST` · Longest Streak: `5 day(s)` · Count-only tracker (no problem titles exposed)
 
-| Platform | Handle | Solved | Details |
-| :--- | :--- | :---: | :--- |
-| **LeetCode** | `MysticCherrie29` | **164** | E: 110 · M: 50 · H: 4 | Max Rating: 1500 |
-| **CodeChef** | `sn_eha_29` | **35** | Rating: 819 (1★) |
-| **GeeksforGeeks** | `snehawsi9ejs` | **4** | E: 3 · M: 1 · H: 0 |
-| **Codeforces** | `snehawsingh138` | **1** | — |
+#### 🧩 Platform Breakdown
+
+| Platform | Handle | Solved | Contests | Details |
+| :--- | :--- | :---: | :---: | :--- |
+| **LeetCode** | `MysticCherrie29` | **164** | `3` | E: 110 · M: 50 · H: 4 | Max Rating: 1500 |
+| **CodeChef** | `sn_eha_29` | **35** | `1` | Rating: 819 (1★) |
+| **GeeksforGeeks** | `snehawsi9ejs` | **4** | `0` | E: 3 · M: 1 · H: 0 |
+| **Codeforces** | `snehawsingh138` | **1** | `0` | — |
 
 </details>
 <!-- CODOLIO-STATS:END -->

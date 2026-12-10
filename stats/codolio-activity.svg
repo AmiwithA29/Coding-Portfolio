@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="250" viewBox="0 0 820 250" role="img" aria-label="1-Week Activity and Contests">
+  <defs>
+    <linearGradient id="weekGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#39d353" />
+      <stop offset="100%" stop-color="#0e4429" />
+    </linearGradient>
+    <linearGradient id="panelBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161b22" />
+      <stop offset="100%" stop-color="#0d1117" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes fadeC {
+      from { opacity: 0; transform: translateX(4px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+        @keyframes wgrow_0 { from { y: 196px; height: 0px; } to { y: 186.0px; height: 10.0px; } }
+    @keyframes wgrow_1 { from { y: 196px; height: 0px; } to { y: 185.6px; height: 10.4px; } }
+    @keyframes wgrow_3 { from { y: 196px; height: 0px; } to { y: 186.0px; height: 10.0px; } }
+    @keyframes wgrow_4 { from { y: 196px; height: 0px; } to { y: 186.0px; height: 10.0px; } }
+    @keyframes wgrow_5 { from { y: 196px; height: 0px; } to { y: 82.0px; height: 114.0px; } }
+    @keyframes wgrow_6 { from { y: 196px; height: 0px; } to { y: 178.7px; height: 17.3px; } }
+  </style>
+
+  <!-- Left Card: 7-Day Activity -->
+  <rect x="0.5" y="0.5" width="448" height="249" rx="14" fill="url(#panelBg)" stroke="#30363d" />
+  <text x="24" y="34" fill="#f0f6fc" font-size="16" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Last 7 Days Activity</text>
+  <text x="24" y="52" fill="#8b949e" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Daily submissions across all platforms</text>
+  <rect x="316" y="20" width="114" height="24" rx="12" fill="#0d1117" stroke="#238636" />
+  <text x="373" y="36" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">45 this week</text>
+
+  <line x1="44" y1="82" x2="434" y2="82" stroke="#21262d" stroke-dasharray="4 4" />
+  <line x1="44" y1="139.0" x2="434" y2="139.0" stroke="#21262d" stroke-dasharray="4 4" />
+  <line x1="44" y1="196" x2="434" y2="196" stroke="#30363d" />
+    <rect x="57.9" y="196" width="28" height="0" rx="6" fill="url(#weekGrad)" style="animation: wgrow_0 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.0s forwards;" /><text x="71.9" y="180.0" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">1</text>
+  <text x="71.9" y="211" text-anchor="middle" fill="#c9d1d9" font-size="10.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Fri</text><text x="71.9" y="224" text-anchor="middle" fill="#8b949e" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">04 Dec</text>
+  <rect x="113.6" y="196" width="28" height="0" rx="6" fill="url(#weekGrad)" style="animation: wgrow_1 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards;" /><text x="127.6" y="179.6" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">3</text>
+  <text x="127.6" y="211" text-anchor="middle" fill="#c9d1d9" font-size="10.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Sat</text><text x="127.6" y="224" text-anchor="middle" fill="#8b949e" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">05 Dec</text>
+  <rect x="169.3" y="193" width="28" height="3" rx="1.5" fill="#21262d" />
+  <text x="183.3" y="211" text-anchor="middle" fill="#c9d1d9" font-size="10.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Sun</text><text x="183.3" y="224" text-anchor="middle" fill="#8b949e" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">06 Dec</text>
+  <rect x="225.0" y="196" width="28" height="0" rx="6" fill="url(#weekGrad)" style="animation: wgrow_3 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;" /><text x="239.0" y="180.0" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">1</text>
+  <text x="239.0" y="211" text-anchor="middle" fill="#c9d1d9" font-size="10.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Mon</text><text x="239.0" y="224" text-anchor="middle" fill="#8b949e" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">07 Dec</text>
+  <rect x="280.7" y="196" width="28" height="0" rx="6" fill="url(#weekGrad)" style="animation: wgrow_4 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;" /><text x="294.7" y="180.0" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">2</text>
+  <text x="294.7" y="211" text-anchor="middle" fill="#c9d1d9" font-size="10.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Tue</text><text x="294.7" y="224" text-anchor="middle" fill="#8b949e" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">08 Dec</text>
+  <rect x="336.4" y="196" width="28" height="0" rx="6" fill="url(#weekGrad)" style="animation: wgrow_5 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;" /><text x="350.4" y="76.0" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">33</text>
+  <text x="350.4" y="211" text-anchor="middle" fill="#c9d1d9" font-size="10.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Wed</text><text x="350.4" y="224" text-anchor="middle" fill="#8b949e" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">09 Dec</text>
+  <rect x="392.1" y="196" width="28" height="0" rx="6" fill="url(#weekGrad)" style="animation: wgrow_6 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s forwards;" /><text x="406.1" y="172.7" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">5</text>
+  <text x="406.1" y="211" text-anchor="middle" fill="#c9d1d9" font-size="10.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Thu</text><text x="406.1" y="224" text-anchor="middle" fill="#8b949e" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">10 Dec</text>
+
+  <!-- Right Card: Contests Participated -->
+  <rect x="460.5" y="0.5" width="359" height="249" rx="14" fill="url(#panelBg)" stroke="#30363d" />
+  <text x="478" y="34" fill="#f0f6fc" font-size="16" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Contests Participated</text>
+  <text x="478" y="52" fill="#8b949e" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Auto-synced ratings &amp; contest count</text>
+
+  <rect x="476" y="64" width="318" height="30" rx="8" fill="#1c2128" stroke="#30363d" />
+  <text x="490" y="83" fill="#c9d1d9" font-size="12" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Total Contests Given</text>
+  <text x="780" y="84" text-anchor="end" fill="#bc8cff" font-size="15" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">4</text>
+
+    <g style="opacity: 0; animation: fadeC 0.5s ease 0.1s forwards;">  <rect x="476" y="104" width="318" height="32" rx="8" fill="#0d1117" stroke="#21262d" />  <circle cx="491" cy="120" r="4" fill="#FFA116" />  <text x="502" y="118" fill="#e6edf3" font-size="12" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">LeetCode</text>  <text x="502" y="130" fill="#8b949e" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Rating 1500 · Biweekly Contest 196</text>  <rect x="730" y="110" width="54" height="20" rx="10" fill="#1f2937" stroke="#30363d" />  <text x="757" y="123" text-anchor="middle" fill="#f0f6fc" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">3</text></g>
+  <g style="opacity: 0; animation: fadeC 0.5s ease 0.2s forwards;">  <rect x="476" y="140" width="318" height="32" rx="8" fill="#0d1117" stroke="#21262d" />  <circle cx="491" cy="156" r="4" fill="#F59E0B" />  <text x="502" y="154" fill="#e6edf3" font-size="12" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">CodeChef</text>  <text x="502" y="166" fill="#8b949e" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Rating 819 (1★) · Starters 268(Rated)</text>  <rect x="730" y="146" width="54" height="20" rx="10" fill="#1f2937" stroke="#30363d" />  <text x="757" y="159" text-anchor="middle" fill="#f0f6fc" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">1</text></g>
+  <g style="opacity: 0; animation: fadeC 0.5s ease 0.30000000000000004s forwards;">  <rect x="476" y="176" width="318" height="32" rx="8" fill="#0d1117" stroke="#21262d" />  <circle cx="491" cy="192" r="4" fill="#3B82F6" />  <text x="502" y="190" fill="#e6edf3" font-size="12" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Codeforces</text>  <text x="502" y="202" fill="#8b949e" font-size="9.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Unrated</text>  <rect x="730" y="182" width="54" height="20" rx="10" fill="#161b22" stroke="#30363d" />  <text x="757" y="195" text-anchor="middle" fill="#8b949e" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">0</text></g>
+</svg>

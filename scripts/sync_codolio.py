@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Sync Codolio profile statistics and daily solve counts into the repository.
+"""Sync Codolio profile statistics, contests, and historical activity into the repo.
 
 Fetches public profile data from Codolio for all linked platforms, records
-count-only daily activity (never individual problem names), and updates
-README.md + JSON snapshots so GitHub commits reflect active coding days.
+count-only daily activity and contest participation (never problem titles),
+and generates animated SVG reports + README updates.
 """
 
 from __future__ import annotations
@@ -19,7 +19,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from generate_svgs import generate_daily_activity_svg, generate_overview_svg
+from generate_svgs import (
+    generate_heatmap_svg,
+    generate_overview_svg,
+    generate_weekly_and_contests_svg,
+)
 
 IST = timezone(timedelta(hours=5, minutes=30))
 DEFAULT_USER_KEY = "bBOlLnvI"
@@ -29,8 +33,10 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 STATS_DIR = ROOT_DIR / "stats"
 SNAPSHOT_PATH = STATS_DIR / "codolio_stats.json"
 DAILY_LOG_PATH = STATS_DIR / "daily_log.json"
+HISTORY_CALENDAR_PATH = STATS_DIR / "history_calendar.json"
 OVERVIEW_SVG_PATH = STATS_DIR / "codolio-overview.svg"
-ACTIVITY_SVG_PATH = STATS_DIR / "daily-activity.svg"
+ACTIVITY_SVG_PATH = STATS_DIR / "codolio-activity.svg"
+HEATMAP_SVG_PATH = STATS_DIR / "codolio-heatmap.svg"
 README_PATH = ROOT_DIR / "README.md"
 
 START_MARKER = "<!-- CODOLIO-STATS:START -->"
@@ -56,7 +62,7 @@ def fetch_codolio_profile(user_key: str) -> dict[str, Any]:
         url,
         headers={
             "Accept": "application/json",
-            "User-Agent": "Coding-Portfolio-Sync/1.0",
+            "User-Agent": "Coding-Portfolio-Sync/2.0",
         },
     )
     try:
@@ -105,7 +111,6 @@ def parse_platforms(
         prev = prev_platforms.get(platform, {})
 
         raw_total = q_stats.get("totalQuestionCounts")
-        # Preserve previous count if Codolio has a transient scrape error for a platform.
         if raw_total is None and prev:
             total_solved = int(prev.get("total_solved", 0))
             easy = prev.get("easy")
@@ -130,13 +135,84 @@ def parse_platforms(
     return parsed
 
 
-def compute_streaks(daily_log: dict[str, dict[str, Any]], today_str: str) -> tuple[int, int]:
-    """Return (current_streak, longest_streak) across dates with solved_today > 0."""
-    active_dates = sorted(
-        date_str
-        for date_str, info in daily_log.items()
-        if int(info.get("solved_today", 0)) > 0
-    )
+def parse_contests(raw_profiles: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Extract contest counts and latest contest metadata per platform."""
+    contests: dict[str, dict[str, Any]] = {}
+    for entry in raw_profiles:
+        platform = str(entry.get("platform") or "").strip().lower()
+        if not platform:
+            continue
+
+        c_stats = entry.get("contestActivityStats") or {}
+        c_list = c_stats.get("contestActivityList")
+        if c_list is None:
+            continue
+
+        sorted_list = sorted(
+            c_list,
+            key=lambda c: int(c.get("contestDate") or 0),
+            reverse=True,
+        )
+        latest_item = sorted_list[0] if sorted_list else None
+        latest_contest = None
+        if latest_item:
+            ts = int(latest_item.get("contestDate") or 0)
+            date_str = (
+                datetime.fromtimestamp(ts, tz=IST).strftime("%Y-%m-%d") if ts > 0 else None
+            )
+            latest_contest = {
+                "name": latest_item.get("contestName"),
+                "rating": latest_item.get("rating"),
+                "rank": latest_item.get("rank"),
+                "date": date_str,
+            }
+
+        contests[platform] = {
+            "count": len(sorted_list),
+            "latest_contest": latest_contest,
+        }
+    return contests
+
+
+def extract_api_calendar(raw_profiles: list[dict[str, Any]]) -> dict[str, int]:
+    """Aggregate historical submissionCalendar timestamps across all platforms."""
+    merged: dict[str, int] = {}
+    for entry in raw_profiles:
+        resp = entry.get("dailyActivityStatsResponse") or {}
+        cal = resp.get("submissionCalendar") or {}
+        for ts_str, cnt in cal.items():
+            try:
+                ts = int(ts_str)
+                val = int(cnt)
+            except (TypeError, ValueError):
+                continue
+            if val <= 0:
+                continue
+            date_str = datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
+            merged[date_str] = merged.get(date_str, 0) + val
+    return merged
+
+
+def merge_calendars(
+    existing: dict[str, int],
+    api_cal: dict[str, int],
+    daily_log: dict[str, dict[str, Any]],
+) -> dict[str, int]:
+    """Merge historical calendar, latest API calendar, and tracked daily solves."""
+    merged = {k: int(v) for k, v in existing.items() if int(v) > 0}
+    for d_str, cnt in api_cal.items():
+        if cnt > merged.get(d_str, 0):
+            merged[d_str] = cnt
+    for d_str, info in daily_log.items():
+        solved = int(info.get("solved_today", 0))
+        if solved > merged.get(d_str, 0):
+            merged[d_str] = solved
+    return dict(sorted(merged.items()))
+
+
+def compute_streaks(calendar: dict[str, int], today_str: str) -> tuple[int, int]:
+    """Return (current_streak, longest_streak) across dates with activity > 0."""
+    active_dates = sorted(d for d, cnt in calendar.items() if int(cnt) > 0)
     if not active_dates:
         return 0, 0
 
@@ -176,7 +252,9 @@ def build_readme_section(
 ) -> str:
     """Render the visual SVG dashboard + collapsible Markdown tables for README.md."""
     platforms: dict[str, dict[str, Any]] = snapshot["platforms"]
+    contests: dict[str, dict[str, Any]] = snapshot.get("contests") or {}
     total_solved = snapshot["total_solved"]
+    total_contests = snapshot.get("total_contests", 0)
     active_days = snapshot["active_days"]
     current_streak = snapshot["current_streak"]
     longest_streak = snapshot["longest_streak"]
@@ -186,25 +264,30 @@ def build_readme_section(
         START_MARKER,
         '<div align="center">',
         "",
-        "### 📊 Live Codolio Activity Report",
+        "### 📊 Live Codolio Activity & Contest Report",
         "",
         f"![Total Solved](https://img.shields.io/badge/Total%20Solved-{total_solved}-FF6B00?style=for-the-badge&logo=codolio&logoColor=white) "
         f"![Active Days](https://img.shields.io/badge/Active%20Days-{active_days}-2EA043?style=for-the-badge&logo=github&logoColor=white) "
-        f"![Current Streak](https://img.shields.io/badge/Streak-{current_streak}%20days-3B82F6?style=for-the-badge&logo=flame&logoColor=white)",
+        f"![Current Streak](https://img.shields.io/badge/Streak-{current_streak}%20days-3B82F6?style=for-the-badge&logo=flame&logoColor=white) "
+        f"![Contests](https://img.shields.io/badge/Contests-{total_contests}-8B5CF6?style=for-the-badge&logo=trophy&logoColor=white)",
         "",
         '<img src="./stats/codolio-overview.svg" alt="Codolio Circular Report & Platform Breakdown" width="100%" />',
         "",
-        '<img src="./stats/daily-activity.svg" alt="14-Day Coding Activity Graph" width="100%" />',
+        '<img src="./stats/codolio-activity.svg" alt="Last 7 Days Activity & Contests" width="100%" />',
+        "",
+        '<img src="./stats/codolio-heatmap.svg" alt="All-Time 52-Week Coding Heatmap" width="100%" />',
         "",
         "</div>",
         "",
         "<details>",
-        "<summary><b>📋 View Detailed Platform Breakdown & Daily Log</b></summary>",
+        "<summary><b>📋 View Detailed Platform, Contest & Daily Log</b></summary>",
         "",
         f"> Last synced: `{last_synced}` · Longest Streak: `{longest_streak} day(s)` · Count-only tracker (no problem titles exposed)",
         "",
-        "| Platform | Handle | Solved | Details |",
-        "| :--- | :--- | :---: | :--- |",
+        "#### 🧩 Platform Breakdown",
+        "",
+        "| Platform | Handle | Solved | Contests | Details |",
+        "| :--- | :--- | :---: | :---: | :--- |",
     ]
 
     for key, info in sorted(
@@ -213,6 +296,7 @@ def build_readme_section(
         name = format_platform_name(key)
         handle = f"`{info['handle']}`" if info.get("handle") else "—"
         solved = info["total_solved"]
+        c_count = (contests.get(key) or {}).get("count", 0)
         details_parts: list[str] = []
         if info.get("easy") is not None or info.get("medium") is not None or info.get("hard") is not None:
             e = info.get("easy") or 0
@@ -228,19 +312,19 @@ def build_readme_section(
             details_parts.append(f"Max Rating: {info['max_rating']}")
 
         details = " | ".join(details_parts) if details_parts else "—"
-        lines.append(f"| **{name}** | {handle} | **{solved}** | {details} |")
+        lines.append(f"| **{name}** | {handle} | **{solved}** | `{c_count}` | {details} |")
 
     active_entries = [
         (date_str, info)
         for date_str, info in sorted(daily_log.items(), reverse=True)
         if int(info.get("solved_today", 0)) > 0
-    ][:14]
+    ][:7]
 
     if active_entries:
         lines.extend(
             [
                 "",
-                "#### 📅 Recent Daily Activity",
+                "#### 📅 Recent Daily Solves (Tracked)",
                 "",
                 "| Date (IST) | Solved Today | Platform Delta | Cumulative Total |",
                 "| :--- | :---: | :--- | :---: |",
@@ -281,6 +365,19 @@ def update_readme(section_md: str) -> bool:
     return True
 
 
+def render_all_visuals(
+    snapshot: dict[str, Any],
+    daily_log: dict[str, dict[str, Any]],
+    history_calendar: dict[str, int],
+    today_str: str,
+) -> None:
+    """Regenerate all 3 SVG cards and update README.md."""
+    generate_overview_svg(snapshot, OVERVIEW_SVG_PATH)
+    generate_weekly_and_contests_svg(snapshot, history_calendar, today_str, ACTIVITY_SVG_PATH)
+    generate_heatmap_svg(snapshot, history_calendar, today_str, HEATMAP_SVG_PATH)
+    update_readme(build_readme_section(snapshot, daily_log))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Sync Codolio stats to repo.")
     parser.add_argument(
@@ -308,9 +405,8 @@ def main() -> int:
         if not snapshot:
             raise RuntimeError("No existing snapshot found for --render-only.")
         daily_log = load_json(DAILY_LOG_PATH, {})
-        generate_overview_svg(snapshot, OVERVIEW_SVG_PATH)
-        generate_daily_activity_svg(daily_log, today_str, ACTIVITY_SVG_PATH)
-        update_readme(build_readme_section(snapshot, daily_log))
+        history_calendar = load_json(HISTORY_CALENDAR_PATH, {})
+        render_all_visuals(snapshot, daily_log, history_calendar, today_str)
         print("Rendered SVGs and README from existing snapshot.")
         return 0
 
@@ -321,11 +417,18 @@ def main() -> int:
     prev_platforms: dict[str, dict[str, Any]] = (
         prev_snapshot.get("platforms", {}) if prev_snapshot else {}
     )
+    prev_contests: dict[str, dict[str, Any]] = (
+        prev_snapshot.get("contests", {}) if prev_snapshot else {}
+    )
     daily_log: dict[str, dict[str, Any]] = load_json(DAILY_LOG_PATH, {})
+    prev_calendar: dict[str, int] = load_json(HISTORY_CALENDAR_PATH, {})
 
     platforms = parse_platforms(raw_profiles, prev_platforms)
-    total_solved = sum(p["total_solved"] for p in platforms.values())
+    contests = parse_contests(raw_profiles)
+    api_calendar = extract_api_calendar(raw_profiles)
 
+    total_solved = sum(p["total_solved"] for p in platforms.values())
+    total_contests = sum(c["count"] for c in contests.values())
     now_label = now_ist.strftime("%Y-%m-%d %H:%M IST")
 
     is_initial = prev_snapshot is None
@@ -339,12 +442,6 @@ def main() -> int:
             if diff > 0:
                 platform_deltas[key] = diff
                 delta_total += diff
-
-    metadata_changed = is_initial or (platforms != prev_platforms)
-
-    if not is_initial and delta_total == 0 and not metadata_changed:
-        print(f"No new Codolio activity detected (Total: {total_solved}). Skipping commit.")
-        return 0
 
     if delta_total > 0:
         day_entry = daily_log.get(
@@ -362,18 +459,33 @@ def main() -> int:
             }
         daily_log[today_str] = day_entry
 
-    active_days = sum(1 for v in daily_log.values() if int(v.get("solved_today", 0)) > 0)
-    current_streak, longest_streak = compute_streaks(daily_log, today_str)
+    history_calendar = merge_calendars(prev_calendar, api_calendar, daily_log)
+
+    metadata_changed = (
+        is_initial
+        or (platforms != prev_platforms)
+        or (contests != prev_contests)
+        or (history_calendar != prev_calendar)
+    )
+
+    if not is_initial and delta_total == 0 and not metadata_changed:
+        print(f"No new Codolio activity detected (Total: {total_solved}). Skipping commit.")
+        return 0
+
+    active_days = sum(1 for cnt in history_calendar.values() if int(cnt) > 0)
+    current_streak, longest_streak = compute_streaks(history_calendar, today_str)
 
     snapshot = {
         "user_key": args.user_key,
         "profile_url": f"https://codolio.com/profile/{args.user_key}",
         "total_solved": total_solved,
+        "total_contests": total_contests,
         "active_days": active_days,
         "current_streak": current_streak,
         "longest_streak": longest_streak,
         "last_synced_ist": now_label,
         "platforms": platforms,
+        "contests": contests,
     }
 
     delta_summary = ", ".join(f"{k} +{v}" for k, v in platform_deltas.items())
@@ -381,8 +493,10 @@ def main() -> int:
         commit_msg = f"chore(stats): initialize Codolio tracker | Total: {total_solved}"
     elif delta_total > 0:
         commit_msg = f"chore(stats): +{delta_total} solved ({delta_summary}) | Total: {total_solved}"
+    elif contests != prev_contests:
+        commit_msg = f"chore(stats): update contests ({total_contests} total) | Total: {total_solved}"
     else:
-        commit_msg = f"chore(stats): sync Codolio profile update | Total: {total_solved}"
+        commit_msg = f"chore(stats): sync Codolio activity | Total: {total_solved}"
 
     print(commit_msg)
 
@@ -391,10 +505,8 @@ def main() -> int:
 
     save_json(SNAPSHOT_PATH, snapshot)
     save_json(DAILY_LOG_PATH, daily_log)
-    generate_overview_svg(snapshot, OVERVIEW_SVG_PATH)
-    generate_daily_activity_svg(daily_log, today_str, ACTIVITY_SVG_PATH)
-    readme_section = build_readme_section(snapshot, daily_log)
-    update_readme(readme_section)
+    save_json(HISTORY_CALENDAR_PATH, history_calendar)
+    render_all_visuals(snapshot, daily_log, history_calendar, today_str)
 
     github_output = os.environ.get("GITHUB_OUTPUT")
     if github_output:

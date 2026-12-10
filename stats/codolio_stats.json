@@ -2,10 +2,11 @@
   "user_key": "bBOlLnvI",
   "profile_url": "https://codolio.com/profile/bBOlLnvI",
   "total_solved": 204,
-  "active_days": 0,
-  "current_streak": 0,
-  "longest_streak": 0,
-  "last_synced_ist": "2026-12-10 11:37 IST",
+  "total_contests": 4,
+  "active_days": 74,
+  "current_streak": 4,
+  "longest_streak": 5,
+  "last_synced_ist": "2026-12-10 11:50 IST",
   "platforms": {
     "codechef": {
       "handle": "sn_eha_29",
@@ -46,6 +47,30 @@
       "current_rating": null,
       "max_rating": null,
       "stars": null
+    }
+  },
+  "contests": {
+    "codechef": {
+      "count": 1,
+      "latest_contest": {
+        "name": "Starters 268(Rated)",
+        "rating": 819,
+        "rank": 11653,
+        "date": "2026-12-09"
+      }
+    },
+    "leetcode": {
+      "count": 3,
+      "latest_contest": {
+        "name": "Biweekly Contest 196",
+        "rating": 1500,
+        "rank": 0,
+        "date": "2026-11-21"
+      }
+    },
+    "codeforces": {
+      "count": 0,
+      "latest_contest": null
     }
   }
 }
