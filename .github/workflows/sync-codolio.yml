@@ -1,0 +1,48 @@
+name: Sync Codolio Activity
+
+on:
+  schedule:
+    # Runs 4 times daily (05:30, 11:30, 17:30, 23:30 IST)
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch and sync Codolio stats
+        id: sync
+        env:
+          CODOLIO_USER_KEY: "bBOlLnvI"
+        run: python3 scripts/sync_codolio.py
+
+      - name: Commit and push if Codolio stats changed
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git config user.name "Sneha Kumari"
+          git config user.email "snehawsingh138@gmail.com"
+          git add README.md stats/
+
+          COMMIT_MSG="${{ steps.sync.outputs.commit_message }}"
+          if [ -z "$COMMIT_MSG" ]; then
+            COMMIT_MSG="chore(stats): sync Codolio activity"
+          fi
+
+          git commit -m "$COMMIT_MSG"
+          git push

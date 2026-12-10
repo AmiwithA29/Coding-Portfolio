@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+"""Sync Codolio profile statistics and daily solve counts into the repository.
+
+Fetches public profile data from Codolio for all linked platforms, records
+count-only daily activity (never individual problem names), and updates
+README.md + JSON snapshots so GitHub commits reflect active coding days.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+IST = timezone(timedelta(hours=5, minutes=30))
+DEFAULT_USER_KEY = "bBOlLnvI"
+API_URL_TEMPLATE = "https://api.codolio.com/profile?userKey={user_key}"
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+STATS_DIR = ROOT_DIR / "stats"
+SNAPSHOT_PATH = STATS_DIR / "codolio_stats.json"
+DAILY_LOG_PATH = STATS_DIR / "daily_log.json"
+README_PATH = ROOT_DIR / "README.md"
+
+START_MARKER = "<!-- CODOLIO-STATS:START -->"
+END_MARKER = "<!-- CODOLIO-STATS:END -->"
+
+PLATFORM_LABELS = {
+    "leetcode": "LeetCode",
+    "codechef": "CodeChef",
+    "geeksforgeeks": "GeeksforGeeks",
+    "codeforces": "Codeforces",
+    "hackerrank": "HackerRank",
+    "interviewbit": "InterviewBit",
+    "atcoder": "AtCoder",
+    "spoj": "SPOJ",
+    "codingninjas": "Coding Ninjas",
+}
+
+
+def fetch_codolio_profile(user_key: str) -> dict[str, Any]:
+    """Fetch public Codolio profile JSON for the given userKey."""
+    url = API_URL_TEMPLATE.format(user_key=user_key)
+    req = urllib.request.Request(
+        url,
+        headers={
+            "Accept": "application/json",
+            "User-Agent": "Coding-Portfolio-Sync/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f"Codolio API returned HTTP {exc.code}: {exc.reason}") from exc
+    except urllib.error.URLError as exc:
+        raise RuntimeError(f"Failed to reach Codolio API: {exc.reason}") from exc
+
+    status = payload.get("status") or {}
+    if not status.get("success"):
+        raise RuntimeError(f"Codolio API error: {status.get('message') or payload}")
+    return payload["data"]
+
+
+def load_json(path: Path, default: Any) -> Any:
+    """Load JSON from disk if present, otherwise return default."""
+    if not path.exists():
+        return default
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_json(path: Path, data: Any) -> None:
+    """Write formatted JSON to disk."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+def parse_platforms(
+    raw_profiles: list[dict[str, Any]],
+    prev_platforms: dict[str, dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Normalize all Codolio platform entries into a count-only dictionary."""
+    parsed: dict[str, dict[str, Any]] = {}
+    for entry in raw_profiles:
+        platform = str(entry.get("platform") or "").strip().lower()
+        if not platform:
+            continue
+
+        user_stats = entry.get("userStats") or {}
+        q_stats = entry.get("totalQuestionStats") or {}
+        prev = prev_platforms.get(platform, {})
+
+        raw_total = q_stats.get("totalQuestionCounts")
+        # Preserve previous count if Codolio has a transient scrape error for a platform.
+        if raw_total is None and prev:
+            total_solved = int(prev.get("total_solved", 0))
+            easy = prev.get("easy")
+            medium = prev.get("medium")
+            hard = prev.get("hard")
+        else:
+            total_solved = int(raw_total or 0)
+            easy = q_stats.get("easyQuestionCounts")
+            medium = q_stats.get("mediumQuestionCounts")
+            hard = q_stats.get("hardQuestionCounts")
+
+        parsed[platform] = {
+            "handle": user_stats.get("handle") or prev.get("handle"),
+            "total_solved": total_solved,
+            "easy": easy,
+            "medium": medium,
+            "hard": hard,
+            "current_rating": user_stats.get("currentRating"),
+            "max_rating": user_stats.get("maxRating"),
+            "stars": user_stats.get("stars"),
+        }
+    return parsed
+
+
+def compute_streaks(daily_log: dict[str, dict[str, Any]], today_str: str) -> tuple[int, int]:
+    """Return (current_streak, longest_streak) across dates with solved_today > 0."""
+    active_dates = sorted(
+        date_str
+        for date_str, info in daily_log.items()
+        if int(info.get("solved_today", 0)) > 0
+    )
+    if not active_dates:
+        return 0, 0
+
+    date_objs = [datetime.strptime(d, "%Y-%m-%d").date() for d in active_dates]
+
+    longest = 1
+    run = 1
+    for i in range(1, len(date_objs)):
+        if (date_objs[i] - date_objs[i - 1]).days == 1:
+            run += 1
+            longest = max(longest, run)
+        else:
+            run = 1
+
+    today_date = datetime.strptime(today_str, "%Y-%m-%d").date()
+    latest_active = date_objs[-1]
+    if (today_date - latest_active).days > 1:
+        current = 0
+    else:
+        current = 1
+        for i in range(len(date_objs) - 1, 0, -1):
+            if (date_objs[i] - date_objs[i - 1]).days == 1:
+                current += 1
+            else:
+                break
+
+    return current, longest
+
+
+def format_platform_name(key: str) -> str:
+    return PLATFORM_LABELS.get(key, key.capitalize())
+
+
+def build_readme_section(
+    snapshot: dict[str, Any],
+    daily_log: dict[str, dict[str, Any]],
+) -> str:
+    """Render the Markdown stats block for README.md."""
+    platforms: dict[str, dict[str, Any]] = snapshot["platforms"]
+    total_solved = snapshot["total_solved"]
+    active_days = snapshot["active_days"]
+    current_streak = snapshot["current_streak"]
+    longest_streak = snapshot["longest_streak"]
+    last_synced = snapshot["last_synced_ist"]
+
+    lines: list[str] = [
+        START_MARKER,
+        "### 📊 Live Codolio Activity & Stats",
+        "",
+        "> Auto-synced from Codolio. Tracks **total question counts & daily progress** across all linked platforms (no problem titles exposed).",
+        "",
+        "| Metric | Value |",
+        "| :--- | :--- |",
+        f"| **Total Questions Solved** | `{total_solved}` |",
+        f"| **Active Days Tracked** | `{active_days}` |",
+        f"| **Current Streak** | `{current_streak} day(s)` |",
+        f"| **Longest Streak** | `{longest_streak} day(s)` |",
+        f"| **Last Synced (IST)** | `{last_synced}` |",
+        "",
+        "#### 🧩 Platform Breakdown",
+        "",
+        "| Platform | Handle | Solved | Details |",
+        "| :--- | :--- | :---: | :--- |",
+    ]
+
+    for key, info in sorted(
+        platforms.items(), key=lambda item: item[1]["total_solved"], reverse=True
+    ):
+        name = format_platform_name(key)
+        handle = f"`{info['handle']}`" if info.get("handle") else "—"
+        solved = info["total_solved"]
+        details_parts: list[str] = []
+        if info.get("easy") is not None or info.get("medium") is not None or info.get("hard") is not None:
+            e = info.get("easy") or 0
+            m = info.get("medium") or 0
+            h = info.get("hard") or 0
+            details_parts.append(f"E: {e} · M: {m} · H: {h}")
+        if info.get("current_rating") is not None:
+            rating_str = f"Rating: {info['current_rating']}"
+            if info.get("stars"):
+                rating_str += f" ({info['stars']}★)"
+            details_parts.append(rating_str)
+        elif info.get("max_rating") is not None:
+            details_parts.append(f"Max Rating: {info['max_rating']}")
+
+        details = " | ".join(details_parts) if details_parts else "—"
+        lines.append(f"| **{name}** | {handle} | **{solved}** | {details} |")
+
+    active_entries = [
+        (date_str, info)
+        for date_str, info in sorted(daily_log.items(), reverse=True)
+        if int(info.get("solved_today", 0)) > 0
+    ][:14]
+
+    if active_entries:
+        lines.extend(
+            [
+                "",
+                "#### 📅 Recent Daily Activity",
+                "",
+                "| Date (IST) | Solved Today | Platform Delta | Cumulative Total |",
+                "| :--- | :---: | :--- | :---: |",
+            ]
+        )
+        for date_str, info in active_entries:
+            solved_today = info["solved_today"]
+            p_deltas = info.get("platforms") or {}
+            delta_str = ", ".join(
+                f"{format_platform_name(p)} +{d['delta']}"
+                for p, d in p_deltas.items()
+                if d.get("delta", 0) > 0
+            ) or "—"
+            lines.append(
+                f"| `{date_str}` | **+{solved_today}** | {delta_str} | `{info['total_solved']}` |"
+            )
+
+    lines.append(END_MARKER)
+    return "\n".join(lines)
+
+
+def update_readme(section_md: str) -> bool:
+    """Insert or replace the Codolio stats block in README.md. Returns True if changed."""
+    existing = README_PATH.read_text(encoding="utf-8") if README_PATH.exists() else ""
+    pattern = re.compile(
+        rf"{re.escape(START_MARKER)}.*?{re.escape(END_MARKER)}",
+        re.DOTALL,
+    )
+    if pattern.search(existing):
+        updated = pattern.sub(section_md, existing, count=1)
+    else:
+        separator = "\n\n---\n\n" if existing.strip() else ""
+        updated = existing.rstrip() + separator + section_md + "\n"
+
+    if updated == existing:
+        return False
+    README_PATH.write_text(updated, encoding="utf-8")
+    return True
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Sync Codolio stats to repo.")
+    parser.add_argument(
+        "--user-key",
+        default=os.environ.get("CODOLIO_USER_KEY", DEFAULT_USER_KEY),
+        help="Codolio profile userKey (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Fetch and compute diff without modifying files.",
+    )
+    args = parser.parse_args()
+
+    data = fetch_codolio_profile(args.user_key)
+    raw_profiles = (data.get("platformProfiles") or {}).get("platformProfiles") or []
+
+    prev_snapshot = load_json(SNAPSHOT_PATH, None)
+    prev_platforms: dict[str, dict[str, Any]] = (
+        prev_snapshot.get("platforms", {}) if prev_snapshot else {}
+    )
+    daily_log: dict[str, dict[str, Any]] = load_json(DAILY_LOG_PATH, {})
+
+    platforms = parse_platforms(raw_profiles, prev_platforms)
+    total_solved = sum(p["total_solved"] for p in platforms.values())
+
+    now_ist = datetime.now(IST)
+    today_str = now_ist.strftime("%Y-%m-%d")
+    now_label = now_ist.strftime("%Y-%m-%d %H:%M IST")
+
+    is_initial = prev_snapshot is None
+    platform_deltas: dict[str, int] = {}
+    delta_total = 0
+
+    if not is_initial:
+        for key, info in platforms.items():
+            prev_count = int(prev_platforms.get(key, {}).get("total_solved", 0))
+            diff = info["total_solved"] - prev_count
+            if diff > 0:
+                platform_deltas[key] = diff
+                delta_total += diff
+
+    metadata_changed = is_initial or (platforms != prev_platforms)
+
+    if not is_initial and delta_total == 0 and not metadata_changed:
+        print(f"No new Codolio activity detected (Total: {total_solved}). Skipping commit.")
+        return 0
+
+    if delta_total > 0:
+        day_entry = daily_log.get(
+            today_str,
+            {"total_solved": total_solved, "solved_today": 0, "platforms": {}},
+        )
+        day_entry["solved_today"] = int(day_entry.get("solved_today", 0)) + delta_total
+        day_entry["total_solved"] = total_solved
+        day_platforms = day_entry.setdefault("platforms", {})
+        for p_key, p_diff in platform_deltas.items():
+            prev_p_delta = int((day_platforms.get(p_key) or {}).get("delta", 0))
+            day_platforms[p_key] = {
+                "total": platforms[p_key]["total_solved"],
+                "delta": prev_p_delta + p_diff,
+            }
+        daily_log[today_str] = day_entry
+
+    active_days = sum(1 for v in daily_log.values() if int(v.get("solved_today", 0)) > 0)
+    current_streak, longest_streak = compute_streaks(daily_log, today_str)
+
+    snapshot = {
+        "user_key": args.user_key,
+        "profile_url": f"https://codolio.com/profile/{args.user_key}",
+        "total_solved": total_solved,
+        "active_days": active_days,
+        "current_streak": current_streak,
+        "longest_streak": longest_streak,
+        "last_synced_ist": now_label,
+        "platforms": platforms,
+    }
+
+    delta_summary = ", ".join(f"{k} +{v}" for k, v in platform_deltas.items())
+    if is_initial:
+        commit_msg = f"chore(stats): initialize Codolio tracker | Total: {total_solved}"
+    elif delta_total > 0:
+        commit_msg = f"chore(stats): +{delta_total} solved ({delta_summary}) | Total: {total_solved}"
+    else:
+        commit_msg = f"chore(stats): sync Codolio profile update | Total: {total_solved}"
+
+    print(commit_msg)
+
+    if args.dry_run:
+        return 0
+
+    save_json(SNAPSHOT_PATH, snapshot)
+    save_json(DAILY_LOG_PATH, daily_log)
+    readme_section = build_readme_section(snapshot, daily_log)
+    update_readme(readme_section)
+
+    github_output = os.environ.get("GITHUB_OUTPUT")
+    if github_output:
+        with open(github_output, "a", encoding="utf-8") as fh:
+            fh.write(f"commit_message={commit_msg}\n")
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

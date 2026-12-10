@@ -1,0 +1,51 @@
+{
+  "user_key": "bBOlLnvI",
+  "profile_url": "https://codolio.com/profile/bBOlLnvI",
+  "total_solved": 204,
+  "active_days": 0,
+  "current_streak": 0,
+  "longest_streak": 0,
+  "last_synced_ist": "2026-12-10 11:37 IST",
+  "platforms": {
+    "codechef": {
+      "handle": "sn_eha_29",
+      "total_solved": 35,
+      "easy": null,
+      "medium": null,
+      "hard": null,
+      "current_rating": 819,
+      "max_rating": 819,
+      "stars": 1
+    },
+    "leetcode": {
+      "handle": "MysticCherrie29",
+      "total_solved": 164,
+      "easy": 110,
+      "medium": 50,
+      "hard": 4,
+      "current_rating": null,
+      "max_rating": 1500,
+      "stars": null
+    },
+    "geeksforgeeks": {
+      "handle": "snehawsi9ejs",
+      "total_solved": 4,
+      "easy": 3,
+      "medium": 1,
+      "hard": 0,
+      "current_rating": null,
+      "max_rating": null,
+      "stars": null
+    },
+    "codeforces": {
+      "handle": "snehawsingh138",
+      "total_solved": 1,
+      "easy": null,
+      "medium": null,
+      "hard": null,
+      "current_rating": null,
+      "max_rating": null,
+      "stars": null
+    }
+  }
+}
