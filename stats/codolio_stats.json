@@ -1,16 +1,16 @@
 {
   "user_key": "bBOlLnvI",
   "profile_url": "https://codolio.com/profile/bBOlLnvI",
-  "total_solved": 204,
-  "total_contests": 4,
-  "active_days": 74,
-  "current_streak": 4,
+  "total_solved": 447,
+  "total_contests": 5,
+  "active_days": 75,
+  "current_streak": 5,
   "longest_streak": 5,
-  "last_synced_ist": "2026-12-10 11:50 IST",
+  "last_synced_ist": "2026-12-11 10:03 IST",
   "platforms": {
     "codechef": {
       "handle": "sn_eha_29",
-      "total_solved": 35,
+      "total_solved": 40,
       "easy": null,
       "medium": null,
       "hard": null,
@@ -20,9 +20,9 @@
     },
     "leetcode": {
       "handle": "MysticCherrie29",
-      "total_solved": 164,
+      "total_solved": 165,
       "easy": 110,
-      "medium": 50,
+      "medium": 51,
       "hard": 4,
       "current_rating": null,
       "max_rating": 1500,
@@ -40,7 +40,7 @@
     },
     "codeforces": {
       "handle": "snehawsingh138",
-      "total_solved": 1,
+      "total_solved": 238,
       "easy": null,
       "medium": null,
       "hard": null,
@@ -60,12 +60,12 @@
       }
     },
     "leetcode": {
-      "count": 3,
+      "count": 4,
       "latest_contest": {
-        "name": "Biweekly Contest 196",
+        "name": "Biweekly Contest 197",
         "rating": 1500,
         "rank": 0,
-        "date": "2026-11-21"
+        "date": "2026-12-05"
       }
     },
     "codeforces": {
