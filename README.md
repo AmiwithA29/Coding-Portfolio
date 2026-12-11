@@ -25,7 +25,7 @@
 
 ### 📊 Live Codolio Activity & Contest Report
 
-![Total Solved](https://img.shields.io/badge/Total%20Solved-447-FF6B00?style=for-the-badge&logo=codolio&logoColor=white) ![Active Days](https://img.shields.io/badge/Active%20Days-75-2EA043?style=for-the-badge&logo=github&logoColor=white) ![Current Streak](https://img.shields.io/badge/Streak-5%20days-3B82F6?style=for-the-badge&logo=flame&logoColor=white) ![Contests](https://img.shields.io/badge/Contests-5-8B5CF6?style=for-the-badge&logo=trophy&logoColor=white)
+![Total Solved](https://img.shields.io/badge/Total%20Solved-210-FF6B00?style=for-the-badge&logo=codolio&logoColor=white) ![Active Days](https://img.shields.io/badge/Active%20Days-75-2EA043?style=for-the-badge&logo=github&logoColor=white) ![Current Streak](https://img.shields.io/badge/Streak-5%20days-3B82F6?style=for-the-badge&logo=flame&logoColor=white) ![Contests](https://img.shields.io/badge/Contests-5-8B5CF6?style=for-the-badge&logo=trophy&logoColor=white)
 
 <img src="./stats/codolio-overview.svg" alt="Codolio Circular Report & Platform Breakdown" width="100%" />
 
@@ -38,16 +38,16 @@
 <details>
 <summary><b>📋 View Detailed Platform, Contest & Daily Log</b></summary>
 
-> Last synced: `2026-12-11 10:03 IST` · Longest Streak: `5 day(s)` · Count-only tracker (no problem titles exposed)
+> Last synced: `2026-12-11 10:20 IST` · Longest Streak: `5 day(s)` · Count-only tracker (no problem titles exposed)
 
 #### 🧩 Platform Breakdown
 
 | Platform | Handle | Solved | Contests | Details |
 | :--- | :--- | :---: | :---: | :--- |
-| **Codeforces** | `snehawsingh138` | **238** | `0` | — |
 | **LeetCode** | `MysticCherrie29` | **165** | `4` | E: 110 · M: 51 · H: 4 | Max Rating: 1500 |
 | **CodeChef** | `sn_eha_29` | **40** | `1` | Rating: 819 (1★) |
 | **GeeksforGeeks** | `snehawsi9ejs` | **4** | `0` | E: 3 · M: 1 · H: 0 |
+| **Codeforces** | `snehawsingh138` | **1** | `0` | — |
 
 #### 📅 Recent Daily Solves (Tracked)
 

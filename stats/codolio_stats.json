@@ -1,12 +1,12 @@
 {
   "user_key": "bBOlLnvI",
   "profile_url": "https://codolio.com/profile/bBOlLnvI",
-  "total_solved": 447,
+  "total_solved": 210,
   "total_contests": 5,
   "active_days": 75,
   "current_streak": 5,
   "longest_streak": 5,
-  "last_synced_ist": "2026-12-11 10:03 IST",
+  "last_synced_ist": "2026-12-11 10:20 IST",
   "platforms": {
     "codechef": {
       "handle": "sn_eha_29",
@@ -40,7 +40,7 @@
     },
     "codeforces": {
       "handle": "snehawsingh138",
-      "total_solved": 238,
+      "total_solved": 1,
       "easy": null,
       "medium": null,
       "hard": null,
