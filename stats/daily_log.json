@@ -16,5 +16,19 @@
         "delta": 237
       }
     }
+  },
+  "2026-12-12": {
+    "total_solved": 216,
+    "solved_today": 6,
+    "platforms": {
+      "codechef": {
+        "total": 44,
+        "delta": 4
+      },
+      "codeforces": {
+        "total": 3,
+        "delta": 2
+      }
+    }
   }
 }

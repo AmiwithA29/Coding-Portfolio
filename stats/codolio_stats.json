@@ -1,16 +1,16 @@
 {
   "user_key": "bBOlLnvI",
   "profile_url": "https://codolio.com/profile/bBOlLnvI",
-  "total_solved": 210,
-  "total_contests": 5,
-  "active_days": 75,
-  "current_streak": 5,
-  "longest_streak": 5,
-  "last_synced_ist": "2026-12-11 10:20 IST",
+  "total_solved": 216,
+  "total_contests": 6,
+  "active_days": 76,
+  "current_streak": 6,
+  "longest_streak": 6,
+  "last_synced_ist": "2026-12-12 18:38 IST",
   "platforms": {
     "codechef": {
       "handle": "sn_eha_29",
-      "total_solved": 40,
+      "total_solved": 44,
       "easy": null,
       "medium": null,
       "hard": null,
@@ -40,7 +40,17 @@
     },
     "codeforces": {
       "handle": "snehawsingh138",
-      "total_solved": 1,
+      "total_solved": 3,
+      "easy": null,
+      "medium": null,
+      "hard": null,
+      "current_rating": 400,
+      "max_rating": 400,
+      "stars": null
+    },
+    "atcoder": {
+      "handle": "sneha2929",
+      "total_solved": 0,
       "easy": null,
       "medium": null,
       "hard": null,
@@ -55,7 +65,7 @@
       "latest_contest": {
         "name": "Starters 268(Rated)",
         "rating": 819,
-        "rank": 11653,
+        "rank": 11183,
         "date": "2026-12-09"
       }
     },
@@ -69,8 +79,13 @@
       }
     },
     "codeforces": {
-      "count": 0,
-      "latest_contest": null
+      "count": 1,
+      "latest_contest": {
+        "name": "Codeforces Round 1140 (Div. 3)",
+        "rating": 400,
+        "rank": 9728,
+        "date": "2026-12-11"
+      }
     }
   }
 }
