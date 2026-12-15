@@ -371,7 +371,7 @@
 
   <!-- Right Side Hero Typography & Live HUD -->
   <rect x="278" y="30" width="228" height="22" rx="6" fill="#0f172a" stroke="#1e3a5f" />
-  <text x="290" y="45" fill="#38BDF8" font-size="10.5" font-weight="700" letter-spacing="1.1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">FIST OF KHONSHU · CODOLIO</text>
+  <text x="290" y="45" fill="#38BDF8" font-size="10.5" font-weight="700" letter-spacing="1.1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"> · CODOLIO</text>
 
   <text x="278" y="88" fill="#F8FAFC" font-size="30" font-weight="800" letter-spacing="0.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Sneha Kumari</text>
   <text x="278" y="112" fill="#94A3B8" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Competitive Programming &amp; DSA Portfolio · Rising every night</text>
