@@ -25,7 +25,7 @@
 
 ### 📊 Live Codolio Activity & Contest Report
 
-![Total Solved](https://img.shields.io/badge/Total%20Solved-216-FF6B00?style=for-the-badge&logo=codolio&logoColor=white) ![Active Days](https://img.shields.io/badge/Active%20Days-76-2EA043?style=for-the-badge&logo=github&logoColor=white) ![Current Streak](https://img.shields.io/badge/Streak-6%20days-3B82F6?style=for-the-badge&logo=flame&logoColor=white) ![Contests](https://img.shields.io/badge/Contests-6-8B5CF6?style=for-the-badge&logo=trophy&logoColor=white)
+![Total Solved](https://img.shields.io/badge/Total%20Solved-220-FF6B00?style=for-the-badge&logo=codolio&logoColor=white) ![Active Days](https://img.shields.io/badge/Active%20Days-78-2EA043?style=for-the-badge&logo=github&logoColor=white) ![Current Streak](https://img.shields.io/badge/Streak-1%20days-3B82F6?style=for-the-badge&logo=flame&logoColor=white) ![Contests](https://img.shields.io/badge/Contests-6-8B5CF6?style=for-the-badge&logo=trophy&logoColor=white)
 
 <img src="./stats/codolio-overview.svg" alt="Codolio Circular Report & Platform Breakdown" width="100%" />
 
@@ -38,14 +38,14 @@
 <details>
 <summary><b>📋 View Detailed Platform, Contest & Daily Log</b></summary>
 
-> Last synced: `2026-12-12 18:38 IST` · Longest Streak: `6 day(s)` · Count-only tracker (no problem titles exposed)
+> Last synced: `2026-12-15 20:44 IST` · Longest Streak: `7 day(s)` · Count-only tracker (no problem titles exposed)
 
 #### 🧩 Platform Breakdown
 
 | Platform | Handle | Solved | Contests | Details |
 | :--- | :--- | :---: | :---: | :--- |
-| **LeetCode** | `MysticCherrie29` | **165** | `4` | E: 110 · M: 51 · H: 4 | Max Rating: 1500 |
-| **CodeChef** | `sn_eha_29` | **44** | `1` | Rating: 819 (1★) |
+| **LeetCode** | `MysticCherrie29` | **167** | `4` | E: 111 · M: 52 · H: 4 | Max Rating: 1500 |
+| **CodeChef** | `sn_eha_29` | **46** | `1` | Rating: 819 (1★) |
 | **GeeksforGeeks** | `snehawsi9ejs` | **4** | `0` | E: 3 · M: 1 · H: 0 |
 | **Codeforces** | `snehawsingh138` | **3** | `1` | Rating: 400 |
 | **AtCoder** | `sneha2929` | **0** | `0` | — |
@@ -54,6 +54,7 @@
 
 | Date (IST) | Solved Today | Platform Delta | Cumulative Total |
 | :--- | :---: | :--- | :---: |
+| `2026-12-15` | **+4** | CodeChef +2, LeetCode +2 | `220` |
 | `2026-12-12` | **+6** | CodeChef +4, Codeforces +2 | `216` |
 | `2026-12-11` | **+243** | CodeChef +5, LeetCode +1, Codeforces +237 | `447` |
 
