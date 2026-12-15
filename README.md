@@ -23,6 +23,8 @@
 <!-- CODOLIO-STATS:START -->
 <div align="center">
 
+<img src="./stats/moonknight-banner.svg" alt="Moon Knight Pixel Art Portfolio Banner" width="100%" />
+
 ### 📊 Live Codolio Activity & Contest Report
 
 ![Total Solved](https://img.shields.io/badge/Total%20Solved-220-FF6B00?style=for-the-badge&logo=codolio&logoColor=white) ![Active Days](https://img.shields.io/badge/Active%20Days-78-2EA043?style=for-the-badge&logo=github&logoColor=white) ![Current Streak](https://img.shields.io/badge/Streak-1%20days-3B82F6?style=for-the-badge&logo=flame&logoColor=white) ![Contests](https://img.shields.io/badge/Contests-6-8B5CF6?style=for-the-badge&logo=trophy&logoColor=white)
@@ -56,7 +58,7 @@
 | :--- | :---: | :--- | :---: |
 | `2026-12-15` | **+4** | CodeChef +2, LeetCode +2 | `220` |
 | `2026-12-12` | **+6** | CodeChef +4, Codeforces +2 | `216` |
-| `2026-12-11` | **+243** | CodeChef +5, LeetCode +1, Codeforces +237 | `447` |
+| `2026-12-11` | **+6** | CodeChef +5, LeetCode +1 | `210` |
 
 </details>
 <!-- CODOLIO-STATS:END -->

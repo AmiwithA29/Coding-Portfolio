@@ -36,6 +36,201 @@ PLATFORM_LABELS = {
 }
 
 FONT_STACK = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+MONO_STACK = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+
+# 24x28 Pixel Art Moon Knight sprite (each char maps to a hex color; '.' is transparent)
+MOONKNIGHT_PALETTE = {
+    "W": "#FFFFFF",
+    "L": "#E2E8F0",
+    "S": "#94A3B8",
+    "D": "#475569",
+    "K": "#090D16",
+    "E": "#38BDF8",
+    "C": "#BAE6FD",
+    "G": "#1E293B",
+}
+
+MOONKNIGHT_SPRITE = [
+    "...........WW...........",
+    "..........WLLW..........",
+    ".........WLLLLW.........",
+    "........WLLSSLLW........",
+    ".......WLLKKKKLLW.......",
+    "......WLKKKKKKKKLW......",
+    ".....WLKKKKEEKKEKLW.....",
+    ".....WLKKKECCKECCLW.....",
+    ".....WLKKKKKKKKKKLW.....",
+    "......WLSSLLLLSSLW......",
+    ".......WSSLLLLSSW.......",
+    ".....WWLLLLCCLLLLWW.....",
+    "....WLLLSSCEECSSLLLW....",
+    "...WLLLSSLCLLCLLSSLLW...",
+    "..WLLSS.LLCCCCLL.SSLLW..",
+    "..WLSS..LLLLLLLL..SSLW..",
+    ".WLLS...LLSSSSLL...SLLW.",
+    ".WLS....LGGGGGGLL...SLW.",
+    ".WS.....LGGSSGGL.....SW.",
+    "........LLSSSSLL........",
+    "........LLL..LLL........",
+    ".......LLLL..LLLL.......",
+    ".......LLLS..SLLL.......",
+    ".......LLD....DLL.......",
+    ".......SSD....DSS.......",
+    "......SSDD....DDSS......",
+]
+
+CRESCENT_DART_SPRITE = [
+    "..CC..",
+    ".CEEC.",
+    "CE..EC",
+    "CE....",
+    "CE..EC",
+    ".CEEC.",
+    "..CC..",
+]
+
+
+def _render_pixel_grid(
+    grid: list[str],
+    palette: dict[str, str],
+    ox: float,
+    oy: float,
+    px: float,
+) -> str:
+    rects: list[str] = []
+    for r, row in enumerate(grid):
+        for c, ch in enumerate(row):
+            color = palette.get(ch)
+            if not color:
+                continue
+            x = ox + c * px
+            y = oy + r * px
+            rects.append(
+                f'<rect x="{x:.1f}" y="{y:.1f}" width="{px:.1f}" height="{px:.1f}" fill="{color}" />'
+            )
+    return "\n    ".join(rects)
+
+
+def generate_moonknight_banner_svg(snapshot: dict[str, Any], out_path: Path) -> None:
+    """Create an animated Pixel Art Moon Knight hero banner SVG."""
+    width = 820
+    height = 224
+    total_solved = int(snapshot.get("total_solved", 0))
+    total_contests = int(snapshot.get("total_contests", 0))
+    active_days = int(snapshot.get("active_days", 0))
+    current_streak = int(snapshot.get("current_streak", 0))
+
+    knight_pixels = _render_pixel_grid(MOONKNIGHT_SPRITE, MOONKNIGHT_PALETTE, 56, 36, 5.5)
+    dart_pixels = _render_pixel_grid(CRESCENT_DART_SPRITE, MOONKNIGHT_PALETTE, 198, 92, 4.0)
+
+    stars = [
+        (32, 28, 3, 0.0),
+        (216, 34, 4, 0.5),
+        (246, 72, 3, 1.1),
+        (26, 134, 3, 0.8),
+        (238, 166, 4, 0.3),
+        (776, 30, 3, 0.7),
+        (742, 184, 3, 1.3),
+    ]
+    star_elems = "\n  ".join(
+        f'<rect x="{sx}" y="{sy}" width="{sz}" height="{sz}" fill="#BAE6FD" '
+        f'style="animation: twinkle 2.4s ease-in-out {sd}s infinite;" />'
+        for sx, sy, sz, sd in stars
+    )
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Moon Knight Pixel Art Coding Portfolio Banner">
+  <defs>
+    <linearGradient id="mkSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814" />
+      <stop offset="55%" stop-color="#0b1222" />
+      <stop offset="100%" stop-color="#0d1117" />
+    </linearGradient>
+    <linearGradient id="mkAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#E2E8F0" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <style>
+    @keyframes floatKnight {{
+      0%, 100% {{ transform: translateY(0px); }}
+      50% {{ transform: translateY(-4px); }}
+    }}
+    @keyframes floatDart {{
+      0%, 100% {{ transform: translate(0px, 0px); }}
+      50% {{ transform: translate(3px, -5px); }}
+    }}
+    @keyframes twinkle {{
+      0%, 100% {{ opacity: 0.9; }}
+      50% {{ opacity: 0.2; }}
+    }}
+    @keyframes moonPulse {{
+      0%, 100% {{ opacity: 0.85; }}
+      50% {{ opacity: 1; }}
+    }}
+  </style>
+
+  <!-- Night Sky Card -->
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="14" fill="url(#mkSky)" stroke="#1e293b" />
+  <rect x="1" y="1" width="{width - 2}" height="3.5" rx="2" fill="url(#mkAccent)" />
+
+  <!-- Glowing Crescent Moon Backdrop -->
+  <circle cx="122" cy="106" r="84" fill="url(#moonGlow)" />
+  <g style="animation: moonPulse 3.5s ease-in-out infinite;">
+    <circle cx="122" cy="94" r="52" fill="#E2E8F0" />
+    <circle cx="139" cy="84" r="46" fill="#080e1c" />
+  </g>
+
+  <!-- Pixel Stars -->
+  {star_elems}
+
+  <!-- Ground Shadow -->
+  <ellipse cx="122" cy="186" rx="46" ry="7" fill="#020617" opacity="0.8" />
+
+  <!-- Pixel Art Moon Knight -->
+  <g shape-rendering="crispEdges" style="animation: floatKnight 3s ease-in-out infinite;">
+    {knight_pixels}
+  </g>
+
+  <!-- Floating Crescent Dart -->
+  <g shape-rendering="crispEdges" style="animation: floatDart 2.2s ease-in-out infinite;">
+    {dart_pixels}
+  </g>
+
+  <!-- Right Side Hero Typography & Live HUD -->
+  <rect x="278" y="30" width="228" height="22" rx="6" fill="#0f172a" stroke="#1e3a5f" />
+  <text x="290" y="45" fill="#38BDF8" font-size="10.5" font-weight="700" letter-spacing="1.1" font-family="{MONO_STACK}">FIST OF KHONSHU · CODOLIO</text>
+
+  <text x="278" y="88" fill="#F8FAFC" font-size="30" font-weight="800" letter-spacing="0.5" font-family="{FONT_STACK}">Sneha Kumari</text>
+  <text x="278" y="112" fill="#94A3B8" font-size="13.5" font-family="{FONT_STACK}">Competitive Programming &amp; DSA Portfolio · Rising every night</text>
+
+  <!-- 4 Pixel-HUD Stat Pills -->
+  <g font-family="{FONT_STACK}">
+    <rect x="278" y="136" width="122" height="54" rx="10" fill="#0f172a" stroke="#1e293b" />
+    <text x="292" y="156" fill="#94A3B8" font-size="10" font-weight="600">SOLVED</text>
+    <text x="292" y="178" fill="#38BDF8" font-size="20" font-weight="800">{total_solved}</text>
+
+    <rect x="410" y="136" width="122" height="54" rx="10" fill="#0f172a" stroke="#1e293b" />
+    <text x="424" y="156" fill="#94A3B8" font-size="10" font-weight="600">CONTESTS</text>
+    <text x="424" y="178" fill="#C084FC" font-size="20" font-weight="800">{total_contests}</text>
+
+    <rect x="542" y="136" width="122" height="54" rx="10" fill="#0f172a" stroke="#1e293b" />
+    <text x="556" y="156" fill="#94A3B8" font-size="10" font-weight="600">ACTIVE DAYS</text>
+    <text x="556" y="178" fill="#4ADE80" font-size="20" font-weight="800">{active_days}</text>
+
+    <rect x="674" y="136" width="122" height="54" rx="10" fill="#0f172a" stroke="#1e293b" />
+    <text x="688" y="156" fill="#94A3B8" font-size="10" font-weight="600">STREAK</text>
+    <text x="688" y="178" fill="#FBBF24" font-size="20" font-weight="800">{current_streak}d</text>
+  </g>
+</svg>
+'''
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(svg, encoding="utf-8")
 
 
 def _esc(text: Any) -> str:

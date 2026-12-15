@@ -21,6 +21,7 @@ from typing import Any
 
 from generate_svgs import (
     generate_heatmap_svg,
+    generate_moonknight_banner_svg,
     generate_overview_svg,
     generate_weekly_and_contests_svg,
 )
@@ -28,12 +29,16 @@ from generate_svgs import (
 IST = timezone(timedelta(hours=5, minutes=30))
 DEFAULT_USER_KEY = "bBOlLnvI"
 API_URL_TEMPLATE = "https://api.codolio.com/profile?userKey={user_key}"
+USER_KEY_PATTERN = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+MAX_RESPONSE_BYTES = 5 * 1024 * 1024  # 5 MB safety cap
+MAX_SINGLE_SYNC_DELTA = 50  # Guard against transient Codolio scraper spikes
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 STATS_DIR = ROOT_DIR / "stats"
 SNAPSHOT_PATH = STATS_DIR / "codolio_stats.json"
 DAILY_LOG_PATH = STATS_DIR / "daily_log.json"
 HISTORY_CALENDAR_PATH = STATS_DIR / "history_calendar.json"
+BANNER_SVG_PATH = STATS_DIR / "moonknight-banner.svg"
 OVERVIEW_SVG_PATH = STATS_DIR / "codolio-overview.svg"
 ACTIVITY_SVG_PATH = STATS_DIR / "codolio-activity.svg"
 HEATMAP_SVG_PATH = STATS_DIR / "codolio-heatmap.svg"
@@ -57,17 +62,23 @@ PLATFORM_LABELS = {
 
 def fetch_codolio_profile(user_key: str) -> dict[str, Any]:
     """Fetch public Codolio profile JSON for the given userKey."""
+    if not USER_KEY_PATTERN.fullmatch(user_key):
+        raise ValueError(f"Invalid Codolio userKey format: {user_key!r}")
+
     url = API_URL_TEMPLATE.format(user_key=user_key)
     req = urllib.request.Request(
         url,
         headers={
             "Accept": "application/json",
-            "User-Agent": "Coding-Portfolio-Sync/2.0",
+            "User-Agent": "Coding-Portfolio-Sync/2.1",
         },
     )
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
+            raw = resp.read(MAX_RESPONSE_BYTES + 1)
+            if len(raw) > MAX_RESPONSE_BYTES:
+                raise RuntimeError("Codolio API response exceeded 5 MB safety limit.")
+            payload = json.loads(raw.decode("utf-8"))
     except urllib.error.HTTPError as exc:
         raise RuntimeError(f"Codolio API returned HTTP {exc.code}: {exc.reason}") from exc
     except urllib.error.URLError as exc:
@@ -198,15 +209,16 @@ def merge_calendars(
     api_cal: dict[str, int],
     daily_log: dict[str, dict[str, Any]],
 ) -> dict[str, int]:
-    """Merge historical calendar, latest API calendar, and tracked daily solves."""
+    """Merge historical calendar, authoritative API calendar, and tracked daily solves."""
     merged = {k: int(v) for k, v in existing.items() if int(v) > 0}
+    # Trust Codolio's submissionCalendar for all dates it covers (self-heals past glitches)
     for d_str, cnt in api_cal.items():
-        if cnt > merged.get(d_str, 0):
-            merged[d_str] = cnt
+        merged[d_str] = cnt
+    # For today or dates where daily_log has tracked solves not yet in submissionCalendar
     for d_str, info in daily_log.items():
         solved = int(info.get("solved_today", 0))
-        if solved > merged.get(d_str, 0):
-            merged[d_str] = solved
+        if solved > 0 and d_str not in api_cal:
+            merged[d_str] = max(merged.get(d_str, 0), solved)
     return dict(sorted(merged.items()))
 
 
@@ -263,6 +275,8 @@ def build_readme_section(
     lines: list[str] = [
         START_MARKER,
         '<div align="center">',
+        "",
+        '<img src="./stats/moonknight-banner.svg" alt="Moon Knight Pixel Art Portfolio Banner" width="100%" />',
         "",
         "### 📊 Live Codolio Activity & Contest Report",
         "",
@@ -371,7 +385,8 @@ def render_all_visuals(
     history_calendar: dict[str, int],
     today_str: str,
 ) -> None:
-    """Regenerate all 3 SVG cards and update README.md."""
+    """Regenerate all 4 SVG cards and update README.md."""
+    generate_moonknight_banner_svg(snapshot, BANNER_SVG_PATH)
     generate_overview_svg(snapshot, OVERVIEW_SVG_PATH)
     generate_weekly_and_contests_svg(snapshot, history_calendar, today_str, ACTIVITY_SVG_PATH)
     generate_heatmap_svg(snapshot, history_calendar, today_str, HEATMAP_SVG_PATH)
@@ -439,6 +454,13 @@ def main() -> int:
         for key, info in platforms.items():
             prev_count = int(prev_platforms.get(key, {}).get("total_solved", 0))
             diff = info["total_solved"] - prev_count
+            if diff > MAX_SINGLE_SYNC_DELTA and api_calendar.get(today_str, 0) < diff:
+                print(
+                    f"Warning: Ignoring anomalous spike on {key} (+{diff}). Preserving {prev_count}.",
+                    file=sys.stderr,
+                )
+                info["total_solved"] = prev_count
+                continue
             if diff > 0:
                 platform_deltas[key] = diff
                 delta_total += diff
@@ -508,10 +530,11 @@ def main() -> int:
     save_json(HISTORY_CALENDAR_PATH, history_calendar)
     render_all_visuals(snapshot, daily_log, history_calendar, today_str)
 
+    safe_commit_msg = re.sub(r"[^A-Za-z0-9_.,:+\-()| ]", "", commit_msg).strip()
     github_output = os.environ.get("GITHUB_OUTPUT")
     if github_output:
         with open(github_output, "a", encoding="utf-8") as fh:
-            fh.write(f"commit_message={commit_msg}\n")
+            fh.write(f"commit_message={safe_commit_msg}\n")
 
     return 0
 
