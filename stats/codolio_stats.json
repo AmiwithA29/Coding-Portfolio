@@ -1,12 +1,12 @@
 {
   "user_key": "bBOlLnvI",
   "profile_url": "https://codolio.com/profile/bBOlLnvI",
-  "total_solved": 220,
+  "total_solved": 226,
   "total_contests": 6,
-  "active_days": 78,
-  "current_streak": 1,
+  "active_days": 80,
+  "current_streak": 3,
   "longest_streak": 7,
-  "last_synced_ist": "2026-12-15 20:44 IST",
+  "last_synced_ist": "2026-12-17 15:55 IST",
   "platforms": {
     "codechef": {
       "handle": "sn_eha_29",
@@ -14,16 +14,16 @@
       "easy": null,
       "medium": null,
       "hard": null,
-      "current_rating": 819,
-      "max_rating": 819,
+      "current_rating": 834,
+      "max_rating": 834,
       "stars": 1
     },
     "leetcode": {
       "handle": "MysticCherrie29",
-      "total_solved": 167,
+      "total_solved": 173,
       "easy": 111,
-      "medium": 52,
-      "hard": 4,
+      "medium": 55,
+      "hard": 7,
       "current_rating": null,
       "max_rating": 1500,
       "stars": null
@@ -64,7 +64,7 @@
       "count": 1,
       "latest_contest": {
         "name": "Starters 268(Rated)",
-        "rating": 819,
+        "rating": 834,
         "rank": 11183,
         "date": "2026-12-09"
       }

@@ -203,8 +203,8 @@ def generate_moonknight_banner_svg(snapshot: dict[str, Any], out_path: Path) -> 
   </g>
 
   <!-- Right Side Hero Typography & Live HUD -->
-  <rect x="278" y="30" width="228" height="22" rx="6" fill="#0f172a" stroke="#1e3a5f" />
-  <text x="290" y="45" fill="#38BDF8" font-size="10.5" font-weight="700" letter-spacing="1.1" font-family="{MONO_STACK}">FIST OF KHONSHU · CODOLIO</text>
+  <rect x="278" y="30" width="166" height="22" rx="6" fill="#0f172a" stroke="#1e3a5f" />
+  <text x="290" y="45" fill="#38BDF8" font-size="10.5" font-weight="700" letter-spacing="1.1" font-family="{MONO_STACK}">CODOLIO PORTFOLIO</text>
 
   <text x="278" y="88" fill="#F8FAFC" font-size="30" font-weight="800" letter-spacing="0.5" font-family="{FONT_STACK}">Sneha Kumari</text>
   <text x="278" y="112" fill="#94A3B8" font-size="13.5" font-family="{FONT_STACK}">Competitive Programming &amp; DSA Portfolio · Rising every night</text>

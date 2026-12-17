@@ -370,8 +370,8 @@
   </g>
 
   <!-- Right Side Hero Typography & Live HUD -->
-  <rect x="278" y="30" width="228" height="22" rx="6" fill="#0f172a" stroke="#1e3a5f" />
-  <text x="290" y="45" fill="#38BDF8" font-size="10.5" font-weight="700" letter-spacing="1.1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"> · CODOLIO</text>
+  <rect x="278" y="30" width="166" height="22" rx="6" fill="#0f172a" stroke="#1e3a5f" />
+  <text x="290" y="45" fill="#38BDF8" font-size="10.5" font-weight="700" letter-spacing="1.1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">CODOLIO PORTFOLIO</text>
 
   <text x="278" y="88" fill="#F8FAFC" font-size="30" font-weight="800" letter-spacing="0.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Sneha Kumari</text>
   <text x="278" y="112" fill="#94A3B8" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Competitive Programming &amp; DSA Portfolio · Rising every night</text>
@@ -380,7 +380,7 @@
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
     <rect x="278" y="136" width="122" height="54" rx="10" fill="#0f172a" stroke="#1e293b" />
     <text x="292" y="156" fill="#94A3B8" font-size="10" font-weight="600">SOLVED</text>
-    <text x="292" y="178" fill="#38BDF8" font-size="20" font-weight="800">220</text>
+    <text x="292" y="178" fill="#38BDF8" font-size="20" font-weight="800">226</text>
 
     <rect x="410" y="136" width="122" height="54" rx="10" fill="#0f172a" stroke="#1e293b" />
     <text x="424" y="156" fill="#94A3B8" font-size="10" font-weight="600">CONTESTS</text>
@@ -388,10 +388,10 @@
 
     <rect x="542" y="136" width="122" height="54" rx="10" fill="#0f172a" stroke="#1e293b" />
     <text x="556" y="156" fill="#94A3B8" font-size="10" font-weight="600">ACTIVE DAYS</text>
-    <text x="556" y="178" fill="#4ADE80" font-size="20" font-weight="800">78</text>
+    <text x="556" y="178" fill="#4ADE80" font-size="20" font-weight="800">80</text>
 
     <rect x="674" y="136" width="122" height="54" rx="10" fill="#0f172a" stroke="#1e293b" />
     <text x="688" y="156" fill="#94A3B8" font-size="10" font-weight="600">STREAK</text>
-    <text x="688" y="178" fill="#FBBF24" font-size="20" font-weight="800">1d</text>
+    <text x="688" y="178" fill="#FBBF24" font-size="20" font-weight="800">3d</text>
   </g>
 </svg>
