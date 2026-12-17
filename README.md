@@ -23,17 +23,17 @@
 <!-- CODOLIO-STATS:START -->
 <div align="center">
 
-<img src="./stats/moonknight-banner.svg" alt="Moon Knight Pixel Art Portfolio Banner" width="100%" />
+<img src="./stats/moonknight-banner.svg?v=202612171555" alt="Moon Knight Pixel Art Portfolio Banner" width="100%" />
 
 ### 📊 Live Codolio Activity & Contest Report
 
 ![Total Solved](https://img.shields.io/badge/Total%20Solved-226-FF6B00?style=for-the-badge&logo=codolio&logoColor=white) ![Active Days](https://img.shields.io/badge/Active%20Days-80-2EA043?style=for-the-badge&logo=github&logoColor=white) ![Current Streak](https://img.shields.io/badge/Streak-3%20days-3B82F6?style=for-the-badge&logo=flame&logoColor=white) ![Contests](https://img.shields.io/badge/Contests-6-8B5CF6?style=for-the-badge&logo=trophy&logoColor=white)
 
-<img src="./stats/codolio-overview.svg" alt="Codolio Circular Report & Platform Breakdown" width="100%" />
+<img src="./stats/codolio-overview.svg?v=202612171555" alt="Codolio Circular Report & Platform Breakdown" width="100%" />
 
-<img src="./stats/codolio-activity.svg" alt="Last 7 Days Activity & Contests" width="100%" />
+<img src="./stats/codolio-activity.svg?v=202612171555" alt="Last 7 Days Activity & Contests" width="100%" />
 
-<img src="./stats/codolio-heatmap.svg" alt="All-Time 52-Week Coding Heatmap" width="100%" />
+<img src="./stats/codolio-heatmap.svg?v=202612171555" alt="All-Time 52-Week Coding Heatmap" width="100%" />
 
 </div>
 

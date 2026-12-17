@@ -271,12 +271,13 @@ def build_readme_section(
     current_streak = snapshot["current_streak"]
     longest_streak = snapshot["longest_streak"]
     last_synced = snapshot["last_synced_ist"]
+    cache_bust = re.sub(r"[^0-9]", "", last_synced) or "1"
 
     lines: list[str] = [
         START_MARKER,
         '<div align="center">',
         "",
-        '<img src="./stats/moonknight-banner.svg" alt="Moon Knight Pixel Art Portfolio Banner" width="100%" />',
+        f'<img src="./stats/moonknight-banner.svg?v={cache_bust}" alt="Moon Knight Pixel Art Portfolio Banner" width="100%" />',
         "",
         "### 📊 Live Codolio Activity & Contest Report",
         "",
@@ -285,11 +286,11 @@ def build_readme_section(
         f"![Current Streak](https://img.shields.io/badge/Streak-{current_streak}%20days-3B82F6?style=for-the-badge&logo=flame&logoColor=white) "
         f"![Contests](https://img.shields.io/badge/Contests-{total_contests}-8B5CF6?style=for-the-badge&logo=trophy&logoColor=white)",
         "",
-        '<img src="./stats/codolio-overview.svg" alt="Codolio Circular Report & Platform Breakdown" width="100%" />',
+        f'<img src="./stats/codolio-overview.svg?v={cache_bust}" alt="Codolio Circular Report & Platform Breakdown" width="100%" />',
         "",
-        '<img src="./stats/codolio-activity.svg" alt="Last 7 Days Activity & Contests" width="100%" />',
+        f'<img src="./stats/codolio-activity.svg?v={cache_bust}" alt="Last 7 Days Activity & Contests" width="100%" />',
         "",
-        '<img src="./stats/codolio-heatmap.svg" alt="All-Time 52-Week Coding Heatmap" width="100%" />',
+        f'<img src="./stats/codolio-heatmap.svg?v={cache_bust}" alt="All-Time 52-Week Coding Heatmap" width="100%" />',
         "",
         "</div>",
         "",
