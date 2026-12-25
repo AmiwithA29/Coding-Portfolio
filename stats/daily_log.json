@@ -50,5 +50,19 @@
         "delta": 6
       }
     }
+  },
+  "2026-12-25": {
+    "total_solved": 235,
+    "solved_today": 9,
+    "platforms": {
+      "codechef": {
+        "total": 50,
+        "delta": 4
+      },
+      "leetcode": {
+        "total": 178,
+        "delta": 5
+      }
+    }
   }
 }

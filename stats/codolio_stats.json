@@ -1,31 +1,31 @@
 {
   "user_key": "bBOlLnvI",
   "profile_url": "https://codolio.com/profile/bBOlLnvI",
-  "total_solved": 226,
-  "total_contests": 6,
-  "active_days": 80,
-  "current_streak": 3,
+  "total_solved": 235,
+  "total_contests": 10,
+  "active_days": 84,
+  "current_streak": 1,
   "longest_streak": 7,
-  "last_synced_ist": "2026-12-17 15:55 IST",
+  "last_synced_ist": "2026-12-25 19:27 IST",
   "platforms": {
     "codechef": {
       "handle": "sn_eha_29",
-      "total_solved": 46,
+      "total_solved": 50,
       "easy": null,
       "medium": null,
       "hard": null,
-      "current_rating": 834,
-      "max_rating": 834,
+      "current_rating": 1123,
+      "max_rating": 1123,
       "stars": 1
     },
     "leetcode": {
       "handle": "MysticCherrie29",
-      "total_solved": 173,
-      "easy": 111,
-      "medium": 55,
+      "total_solved": 178,
+      "easy": 114,
+      "medium": 57,
       "hard": 7,
-      "current_rating": null,
-      "max_rating": 1500,
+      "current_rating": 1455,
+      "max_rating": 1501,
       "stars": null
     },
     "geeksforgeeks": {
@@ -61,21 +61,21 @@
   },
   "contests": {
     "codechef": {
-      "count": 1,
+      "count": 2,
       "latest_contest": {
-        "name": "Starters 268(Rated)",
-        "rating": 834,
-        "rank": 11183,
-        "date": "2026-12-09"
+        "name": "Starters 270(Rated)",
+        "rating": 1123,
+        "rank": 2996,
+        "date": "2026-12-23"
       }
     },
     "leetcode": {
-      "count": 4,
+      "count": 7,
       "latest_contest": {
-        "name": "Biweekly Contest 197",
-        "rating": 1500,
-        "rank": 0,
-        "date": "2026-12-05"
+        "name": "Weekly Contest 533",
+        "rating": 1455,
+        "rank": 13345,
+        "date": "2026-12-20"
       }
     },
     "codeforces": {
